@@ -96,10 +96,18 @@ def format_report_line(movie: dict) -> str:
             f'{duration_in_hours(movie['duration_min'])}, жанры: {', '.join(sorted(movie['genres']))}'
 )
 
+def titles_sorted_by_rating(movies: list[dict]) -> list:
+    sort_by_rating = sorted(movies, key = lambda x: x['rating'], reverse = True)
+    return [i['title'] for i in sort_by_rating]
+
+def top_n_by_rating(movies: list[dict], n: int = 3) -> list[tuple[str, float]]:
+    sort_by_rating = sorted(movies, key = lambda x: x['rating'], reverse = True)[:n]
+    return [(i['title'], i['rating']) for i in sort_by_rating]
 
 
 if __name__ == "__main__":
-
+    print(titles_sorted_by_rating(movies))
+    print(top_n_by_rating(movies))
     # for i in movies:
     #     if 'comedy' in i['genres']:
     #         continue
@@ -114,9 +122,9 @@ if __name__ == "__main__":
     # else:
     #     print('Шедевров не найдено')
 
-    print(normalize_title('silent hours'))
-    print(make_slug('Silent Hours'))
-    print(format_report_line(movies[7]))
+    # print(normalize_title('silent hours'))
+    # print(make_slug('Silent Hours'))
+    # print(format_report_line(movies[7]))
     # print(catalog_age_stats(movies))
     # print(average_rating(movies))
     # print(duration_in_hours(152))
