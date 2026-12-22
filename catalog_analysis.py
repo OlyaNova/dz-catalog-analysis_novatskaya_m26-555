@@ -68,13 +68,37 @@ def decade_label(year: int) -> str:
         case _ if year < 2015:
             return 'старые'
 
+def count_long_movies(movies: list[dict], threshold: int = 120) -> int:
+    ''' функция, которая через for с накопительной переменной считает количество фильмов длиннее threshold минут.'''
+
+    count = 0 
+    for i in movies:
+        if i['duration_min'] > threshold:
+            count += 1
+    return count
+
 
 if __name__ == "__main__":
-    print(catalog_age_stats(movies))
-    print(average_rating(movies))
-    print(duration_in_hours(152))
-    print(rating_tier(11))
-    print(decade_label(2014))
 
+    for i in movies:
+        if 'comedy' in i['genres']:
+            continue
+        print(i['title'])
+
+    k = 0 
+    while k < len(movies):
+        if movies[k]['rating'] > 9:
+            print(movies[k]['title'])
+            break
+        k += 1
+    else:
+        print('Шедевров не найдено')
+
+    # print(catalog_age_stats(movies))
+    # print(average_rating(movies))
+    # print(duration_in_hours(152))
+    # print(rating_tier(11))
+    # print(decade_label(2014))
+    print(count_long_movies(movies, 120))
 
 
