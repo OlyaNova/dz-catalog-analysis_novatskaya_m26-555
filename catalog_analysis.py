@@ -77,28 +77,51 @@ def count_long_movies(movies: list[dict], threshold: int = 120) -> int:
             count += 1
     return count
 
+def normalize_title(title: str) -> str:
+    '''функция, которая приводит строку к формату Title case'''
+
+    word = title.split()
+    str_upper = [i[0].upper() + i[1:] for i in word]
+    return ' '.join(str_upper)
+
+def make_slug(title: str) -> str:
+    '''функция, которая превращает название в слаг'''
+
+    return title.lower().replace(' ', '-')
+
+def format_report_line(movie: dict) -> str:
+    '''возвращающет единую строку с описанием фильма'''
+
+    return (f'"{normalize_title(movie['title'])}" ({movie['year']}) - {movie['rating']}/10, '
+            f'{duration_in_hours(movie['duration_min'])}, жанры: {', '.join(sorted(movie['genres']))}'
+)
+
+
 
 if __name__ == "__main__":
 
-    for i in movies:
-        if 'comedy' in i['genres']:
-            continue
-        print(i['title'])
+    # for i in movies:
+    #     if 'comedy' in i['genres']:
+    #         continue
+    #     print(i['title'])
 
-    k = 0 
-    while k < len(movies):
-        if movies[k]['rating'] > 9:
-            print(movies[k]['title'])
-            break
-        k += 1
-    else:
-        print('Шедевров не найдено')
+    # k = 0 
+    # while k < len(movies):
+    #     if movies[k]['rating'] > 9:
+    #         print(movies[k]['title'])
+    #         break
+    #     k += 1
+    # else:
+    #     print('Шедевров не найдено')
 
+    print(normalize_title('silent hours'))
+    print(make_slug('Silent Hours'))
+    print(format_report_line(movies[7]))
     # print(catalog_age_stats(movies))
     # print(average_rating(movies))
     # print(duration_in_hours(152))
     # print(rating_tier(11))
     # print(decade_label(2014))
-    print(count_long_movies(movies, 120))
+    #print(count_long_movies(movies, 120))
 
 
