@@ -23,26 +23,58 @@ movies = [
      "rating": 7.3, "duration_min": 129, "actors": ["P. Diaz", "T. Chalamet"]},
 ]
 
-def average_rating(movies):
+def average_rating(movies: list[dict]) -> float:
+    ''' Функция возвращает среднюю оценку по каталогу, округленную до одного знака  '''
+
     avg_rat = sum([i['rating'] for i in movies])/len(movies)
     return round(avg_rat, 1)
 
-def catalog_age_stats(movies, current_year=2026):
+def catalog_age_stats(movies: list[dict], current_year=2026) -> tuple[int, int, int]:
+    '''Функция возвращает кортеж (самый старый фильм в годах, самый новый фильм в годах, среднее),
+     где среднее округлено вверх до целого'''
+    
     min_age = current_year - max([i['year'] for i in movies])
     max_age = current_year - min([i['year'] for i in movies])
     avg_age = math.ceil(current_year - sum([i['year'] for i in movies])/len(movies)) 
     return (max_age, min_age, avg_age)
 
-def duration_in_hours(minutes):
+def duration_in_hours(minutes: int) -> str:
+    '''Функция переводит минуты в формат "2ч 35м", 
+    используя целочисленное деление и остаток от деления.'''
+
     hours = minutes // 60
     minut = minutes % 60
     return f'{hours}ч {minut}м'
     
+def rating_tier(rating: float) -> str:
+    '''функция, которая по оценке возвращает категорию: "шедевр" (≥9), 
+    "хорошо" (7–8.9), "средне" (5–6.9), "слабо" (<5).'''
+
+    if rating >= 7: 
+        result = 'шедевр' if rating >= 9 else 'хорошо'
+    elif rating < 7:
+        result = 'средне' if rating >= 5 else 'слабо'
+    return result
+
+def decade_label(year: int) -> str:
+    '''функция, которая через оператор match возвращает метку "новые" (после 2020),
+    "недавние" (2015–2020) или "старые" (раньше 2015).'''
+
+    match year:
+        case _ if year > 2020:
+            return 'новые'
+        case _ if year <= 2020 and year >= 2015:
+            return 'недавние'
+        case _ if year < 2015:
+            return 'старые'
 
 
 if __name__ == "__main__":
-    catalog_age_stats(movies)
-    average_rating(movies)
-    duration_in_hours(152)
+    print(catalog_age_stats(movies))
+    print(average_rating(movies))
+    print(duration_in_hours(152))
+    print(rating_tier(11))
+    print(decade_label(2014))
+
 
 
