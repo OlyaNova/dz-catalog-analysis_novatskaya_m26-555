@@ -126,13 +126,29 @@ def actor_filmography(movies: list[dict]) -> dict:
             actor.setdefault(x,[]).append(i['title'])
     return actor
 
+def all_genres(movies: list[dict]) -> set:
+    '''возвращает множество всех уникальных жанров каталога'''
+
+    all_genr = set()
+    for i in movies:
+        all_genr.update(i['genres'])
+    return all_genr
+
+def common_actors(movie1: dict, movie2: dict) -> set:
+    '''множество актеров, снимавшихся в обоих фильмах'''
+    return set(movie1['actors']) & set(movie2['actors'])
+
+def genres_only_in_one(movies_a, movies_b):
+
+    return all_genres(movies_a) - all_genres(movies_b)
+
 if __name__ == "__main__":
 
-    good_movies = {i['title']: i['rating'] for i in movies if average_rating(movies) < i['rating']}
-    print(good_movies)
-
-    print(count_by_genre(movies))
-    print(actor_filmography(movies))
+    print(all_genres(movies))
+    print(common_actors(movies[0], movies[3]))
+    print(genres_only_in_one(movies[5:6], movies[:5]))
+    # good_movies = {i['title']: i['rating'] for i in movies if average_rating(movies) < i['rating']}
+    # print(good_movies)
 
     # for i in movies:
     #     if 'comedy' in i['genres']:
@@ -148,6 +164,9 @@ if __name__ == "__main__":
     # else:
     #     print('Шедевров не найдено')
 
+
+    # print(count_by_genre(movies))
+    # print(actor_filmography(movies))
     # print(titles_sorted_by_rating(movies))
     # print(top_n_by_rating(movies))
     # print(normalize_title('silent hours'))
@@ -158,6 +177,6 @@ if __name__ == "__main__":
     # print(duration_in_hours(152))
     # print(rating_tier(11))
     # print(decade_label(2014))
-    #print(count_long_movies(movies, 120))
+    # print(count_long_movies(movies, 120))
 
 
