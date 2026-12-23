@@ -139,14 +139,24 @@ def common_actors(movie1: dict, movie2: dict) -> set:
     return set(movie1['actors']) & set(movie2['actors'])
 
 def genres_only_in_one(movies_a, movies_b):
-
+    ''' возвращает жанры, встречающиеся в movies_a, но не встречающиеся в movies_b'''
     return all_genres(movies_a) - all_genres(movies_b)
+
+def iter_high_rated(movies: list[dict], min_rating: float=8.0):
+    '''функция отдает фильмы с рейтингом не ниже min_rating'''
+    
+    for i in movies:
+        if i['rating'] >= min_rating:
+            yield i
+
 
 if __name__ == "__main__":
 
-    print(all_genres(movies))
-    print(common_actors(movies[0], movies[3]))
-    print(genres_only_in_one(movies[5:6], movies[:5]))
+    for movie in iter_high_rated(movies):
+        print(format_report_line(movie))
+
+    print(sum(m["duration_min"] for m in movies if m["rating"] > 7))
+
     # good_movies = {i['title']: i['rating'] for i in movies if average_rating(movies) < i['rating']}
     # print(good_movies)
 
@@ -164,7 +174,9 @@ if __name__ == "__main__":
     # else:
     #     print('Шедевров не найдено')
 
-
+    # print(all_genres(movies))
+    # print(common_actors(movies[0], movies[3]))
+    # print(genres_only_in_one(movies[5:6], movies[:5]))
     # print(count_by_genre(movies))
     # print(actor_filmography(movies))
     # print(titles_sorted_by_rating(movies))
@@ -178,5 +190,3 @@ if __name__ == "__main__":
     # print(rating_tier(11))
     # print(decade_label(2014))
     # print(count_long_movies(movies, 120))
-
-
