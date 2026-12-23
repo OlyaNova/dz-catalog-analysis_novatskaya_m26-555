@@ -97,17 +97,43 @@ def format_report_line(movie: dict) -> str:
 )
 
 def titles_sorted_by_rating(movies: list[dict]) -> list:
-    sort_by_rating = sorted(movies, key = lambda x: x['rating'], reverse = True)
+    ''' возвращает список названий фильмов отсортировонных по убыванию'''
+
+    sort_by_rating = sorted(movies, key=lambda x: x['rating'], reverse=True)
     return [i['title'] for i in sort_by_rating]
 
 def top_n_by_rating(movies: list[dict], n: int = 3) -> list[tuple[str, float]]:
-    sort_by_rating = sorted(movies, key = lambda x: x['rating'], reverse = True)[:n]
+    ''' возвращает список из n кортежей - топ по рейтингу'''
+    
+    sort_by_rating = sorted(movies, key=lambda x: x['rating'], reverse =True)[:n]
     return [(i['title'], i['rating']) for i in sort_by_rating]
 
+def count_by_genre(movies: list[dict]) -> dict:
+    '''функция возвращает словарь {жанр: кол-во фильмов}'''
+
+    counts = {}
+    for i in movies:
+        for x in i['genres']:
+            counts[x] = counts.get(x, 0) + 1
+    return counts
+
+def actor_filmography(movies: list[dict]) -> dict:
+    '''функция возвращает словарь {актер: список фильмов}'''
+
+    actor = {}
+    for i in movies:
+        for x in i['actors']:
+            actor.setdefault(x,[]).append(i['title'])
+    return actor
 
 if __name__ == "__main__":
-    print(titles_sorted_by_rating(movies))
-    print(top_n_by_rating(movies))
+
+    good_movies = {i['title']: i['rating'] for i in movies if average_rating(movies) < i['rating']}
+    print(good_movies)
+
+    print(count_by_genre(movies))
+    print(actor_filmography(movies))
+
     # for i in movies:
     #     if 'comedy' in i['genres']:
     #         continue
@@ -122,6 +148,8 @@ if __name__ == "__main__":
     # else:
     #     print('Шедевров не найдено')
 
+    # print(titles_sorted_by_rating(movies))
+    # print(top_n_by_rating(movies))
     # print(normalize_title('silent hours'))
     # print(make_slug('Silent Hours'))
     # print(format_report_line(movies[7]))
