@@ -92,7 +92,7 @@ def make_slug(title: str) -> str:
 def format_report_line(movie: dict) -> str:
     '''возвращающет единую строку с описанием фильма'''
 
-    return (f'"{normalize_title(movie['title'])}" ({movie['year']}) - {movie['rating']}/10, '
+    return (f'\t"{normalize_title(movie['title'])}" ({movie['year']}) - {movie['rating']}/10, '
             f'{duration_in_hours(movie['duration_min'])}, жанры: {', '.join(sorted(movie['genres']))}'
 )
 
@@ -144,18 +144,39 @@ def genres_only_in_one(movies_a, movies_b):
 
 def iter_high_rated(movies: list[dict], min_rating: float=8.0):
     '''функция отдает фильмы с рейтингом не ниже min_rating'''
-    
+
     for i in movies:
         if i['rating'] >= min_rating:
             yield i
 
+def build_report(movies: list[dict]) -> str:
+    top_titles = [i for i, rat in top_n_by_rating(movies)]
+    movies_by_title = {i['title']: i for i in movies}
+    top = '\n'.join(format_report_line(movies_by_title[i]) for i in top_titles)
+
+    genres = '\n'.join(f'\t{i} - {count}' for i, count in 
+                         sorted(count_by_genre(movies).items(),
+                                 key=lambda x: x[1],
+                                   reverse = True))
+    
+    all_genr = ', '.join(sorted(all_genres(movies)))
+
+    return (f'ОТЧЕТ ПО КАТАЛОГУ\n'
+            f'Средний рейтинг: {average_rating(movies)}\n'
+            f'Средний возраст фильмов: {catalog_age_stats(movies, 2026)[2]} лет\n\n'
+            f'Топ-3 фильма:\n'
+            f'{top}\n\n'
+            f'Фильмов по жанрам:\n'
+            f'{genres}\n\n'
+            f'Все жанры каталога: {all_genr}'    
+            )
 
 if __name__ == "__main__":
+    print(build_report(movies))
+    # for movie in iter_high_rated(movies):
+    #     print(format_report_line(movie))
 
-    for movie in iter_high_rated(movies):
-        print(format_report_line(movie))
-
-    print(sum(m["duration_min"] for m in movies if m["rating"] > 7))
+    # print(sum(m["duration_min"] for m in movies if m["rating"] > 7))
 
     # good_movies = {i['title']: i['rating'] for i in movies if average_rating(movies) < i['rating']}
     # print(good_movies)
@@ -177,7 +198,7 @@ if __name__ == "__main__":
     # print(all_genres(movies))
     # print(common_actors(movies[0], movies[3]))
     # print(genres_only_in_one(movies[5:6], movies[:5]))
-    # print(count_by_genre(movies))
+    #print(count_by_genre(movies))
     # print(actor_filmography(movies))
     # print(titles_sorted_by_rating(movies))
     # print(top_n_by_rating(movies))
